@@ -1,6 +1,30 @@
 # CustomNanoAOD
 ---
 
+## Open questions
+Primary focus is the 2024 production (MiniAODv6 -> NanoAODv15) in CMSSW\_15\_0\_22.
+
+### 2024
+- [x] **MC global tag for Summer24.** Keep `150X_mcRun3_2024_realistic_v4` from the PPD 2024 table (Summer24 JECs), decided 2026-10-16.
+  The central NanoAODv15 production and the PPD 2025/2026 tables use `150X_mcRun3_2024_realistic_v2` (Winter24/Winter23 JECs); the two GTs differ only in JECs, so the stored `Jet_pt` differs from central NanoAOD.
+  See [docs/Run3\_2024\_Nano15.md](docs/Run3_2024_Nano15.md).
+- [x] **Sample lists.** `SampleLists/MC_2024.txt` (111 datasets) and `DATA_2024.txt` (40: MuonEG, Muon0/1, EGamma0/1 in eras C-I, including Run2024I `MINIv6NANOv15_v2`).
+  RunIII2024Summer24 names changed from 2022/2023: inclusive DY and W are split per lepton flavour (`DYto2E/2Mu/2Tau`, `WtoENu/MuNu/TauNu`), and QCD uses `Bin-PT-*_Fil-*`.
+  FastSim (`FS_`) and `NoPU` datasets are excluded; three `_ext2` datasets still in PRODUCTION are commented out.
+  No `SignalMC_2024.txt`: there is no Summer24 signal sample yet.
+- [ ] **CRAB pilot.** `configs/CustomNano_{MC,DATA}_2024_cfg.py` are tested locally on 100 events only. Run a `--pilot` submission to check memory (2800 MB) and job length before the full submission.
+
+### 2025 / 2026
+- [ ] **2025 data** (CMSSW\_15\_0\_22): add `DATA_2025` (`150X_dataRun3_Prompt_v1`, `Run3_2025`) and its CRAB era detection.
+  Eras C and F have PromptReco-v1 and -v2 with different runs, so both are needed and the request names must differ. The 2025 Golden JSON is still being updated.
+- [ ] **2026 data** needs a separate CMSSW\_16\_0\_X (>= 16\_0\_7, el9\_amd64\_gcc13) area with a `from-CMSSW_16_0_X` topic branch (`161X_dataRun3_Prompt_v1`, `Run3_2026`).
+  The latest 2026 Golden JSON ends before the last run of era D.
+- MC for 2025/2026 is Summer24 (PPD recommendation), so it comes from the 2024 production.
+
+### 2022 / 2023
+- [ ] `scripts/{MC,DATA}_2022*.txt` and `_2023*.txt` still hold the Nano v13 (130X) settings and `configs/` the v13 configs.
+  For NanoAODv15 in CMSSW\_15\_0\_22 they need the v15 GTs and the `run3_nanoAOD_pre142X` modifier, as in the official production (see [Sources](#sources)).
+
 ## Enviroment setting
 for RunII, use CMSSW\_10\_6\_28.
 ```bash
